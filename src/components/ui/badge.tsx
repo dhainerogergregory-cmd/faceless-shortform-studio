@@ -14,6 +14,13 @@ const badgeVariants = cva(
         destructive:
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
+        neon: "border-neon-violet/45 bg-neon-violet/15 text-foreground",
+        warning: "border-warning/40 bg-warning/15 text-warning",
+        statusRecue: "border-border bg-secondary text-secondary-foreground",
+        statusVerifier: "border-warning/45 bg-warning/15 text-warning",
+        statusPayee: "border-info/45 bg-info/15 text-info",
+        statusPrep: "border-neon-violet/50 bg-neon-violet/18 text-foreground",
+        statusTerminee: "border-success/45 bg-success/15 text-success",
       },
     },
     defaultVariants: {

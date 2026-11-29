@@ -1,0 +1,26 @@
+{
+  "name": "ViralAI Studio",
+  "short_name": "ViralAI",
+  "description": "Création semi-manuelle de vidéos verticales sans visage pour TikTok, Instagram Reels et YouTube Shorts. Tes idées. Nos créations. Ton impact.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06060b",
+  "theme_color": "#06060b",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

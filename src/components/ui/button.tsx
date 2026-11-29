@@ -10,6 +10,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+        neon: "bg-neon-gradient text-primary-foreground font-semibold shadow-neon hover:brightness-110 transition-all",
+        glass:
+          "border border-border bg-surface/80 text-foreground backdrop-blur-md hover:border-neon-violet/60 hover:bg-surface-elevated transition-all",
+        google:
+          "border border-google-border bg-google-bg text-google-text font-medium font-[var(--font-google)] hover:brightness-110 px-3 gap-2.5",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
