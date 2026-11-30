@@ -15,6 +15,13 @@
       "when": 1795943519469,
       "tag": "0001_tighten_payment_settings_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796034777558,
+      "tag": "0002_correct_authorized_admin_email",
+      "breakpoints": true
     }
   ]
 }

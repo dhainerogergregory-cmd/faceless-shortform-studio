@@ -3,7 +3,7 @@ import { z } from "zod";
 export const BRAND_NAME = "ViralAI Studio";
 export const BRAND_SIGNATURE = "Tes idées. Nos créations. Ton impact.";
 export const CONTACT_EMAIL = "bijou62300@sfr.fr";
-export const ADMIN_EMAIL = "bijou62300@sfr.com";
+export const ADMIN_EMAIL = "bijou62300@sfr.fr";
 
 export type OrderPlanId = "starter" | "creator" | "pro";
 export type OrderStatus =
