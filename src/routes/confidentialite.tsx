@@ -13,7 +13,10 @@ export const Route = createFileRoute("/confidentialite")({
         content: `Modèle de politique de confidentialité RGPD de ${BRAND_NAME}, à compléter et faire valider.`,
       },
       { property: "og:title", content: `Confidentialité & RGPD — ${BRAND_NAME}` },
-      { property: "og:description", content: "Modèle de politique de confidentialité à compléter." },
+      {
+        property: "og:description",
+        content: "Modèle de politique de confidentialité à compléter.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -46,15 +49,18 @@ function ConfidentialitePage() {
         </section>
 
         <section className="studio-panel space-y-2 rounded-xl p-6">
-          <h2 className="text-lg font-semibold text-foreground">2. Données collectées et finalités</h2>
+          <h2 className="text-lg font-semibold text-foreground">
+            2. Données collectées et finalités
+          </h2>
           <p>
-            Lors de la création de compte et du passage de commande sur {BRAND_NAME}, sont traitées :
-            votre adresse email, les consignes de commande (forfait, univers, plateforme, description,
-            style, notes), les médias téléversés et le suivi du règlement par virement bancaire.
+            Lors de la création de compte et du passage de commande sur {BRAND_NAME}, sont traitées
+            : votre adresse email, les consignes de commande (forfait, univers, plateforme,
+            description, style, notes), les médias téléversés et le suivi du règlement par virement
+            bancaire.
           </p>
           <p>
-            Base légale : exécution du contrat de prestation et obligations légales comptables
-            [À FAIRE VALIDER].
+            Base légale : exécution du contrat de prestation et obligations légales comptables [À
+            FAIRE VALIDER].
           </p>
         </section>
 

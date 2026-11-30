@@ -13,10 +13,7 @@ export function OrderStatusStepper({ status }: { status: OrderStatus }) {
   const currentStep = ORDER_STATUS_META[status].stepIndex;
 
   return (
-    <ol
-      aria-label="Progression de la commande"
-      className="grid grid-cols-1 gap-3 sm:grid-cols-5"
-    >
+    <ol aria-label="Progression de la commande" className="grid grid-cols-1 gap-3 sm:grid-cols-5">
       {ORDERED_STATUSES.map((stepStatus, idx) => {
         const meta = ORDER_STATUS_META[stepStatus];
         const isDone = idx < currentStep;

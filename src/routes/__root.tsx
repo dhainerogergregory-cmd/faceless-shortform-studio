@@ -53,7 +53,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Une erreur est survenue
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Impossible de charger cette page pour le moment. Vous pouvez réessayer ou revenir à l'accueil.
+          Impossible de charger cette page pour le moment. Vous pouvez réessayer ou revenir à
+          l'accueil.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button

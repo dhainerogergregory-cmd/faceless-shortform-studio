@@ -41,7 +41,9 @@ function CgvPage() {
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">1. Prestataire et objet</h2>
-          <p>Prestataire : [À COMPLÉTER : Identité légale, SIRET, adresse postale] — {BRAND_NAME}.</p>
+          <p>
+            Prestataire : [À COMPLÉTER : Identité légale, SIRET, adresse postale] — {BRAND_NAME}.
+          </p>
           <p>
             Objet : création semi-manuelle de vidéos verticales sans visage (TikTok, Instagram
             Reels, YouTube Shorts) réalisée à partir des consignes fournies par le client. Les
@@ -52,7 +54,9 @@ function CgvPage() {
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">2. Offres et tarifs</h2>
           <ul className="list-disc space-y-1 pl-5">
-            <li>Starter : 4 vidéos/mois à 9 € [À COMPLÉTER : mention TTC ou HT / TVA non applicable]</li>
+            <li>
+              Starter : 4 vidéos/mois à 9 € [À COMPLÉTER : mention TTC ou HT / TVA non applicable]
+            </li>
             <li>Creator : 8 vidéos/mois à 19 €</li>
             <li>Pro : 12 vidéos/mois à 29 €</li>
           </ul>

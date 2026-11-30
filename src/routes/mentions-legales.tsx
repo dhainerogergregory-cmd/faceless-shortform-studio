@@ -40,26 +40,36 @@ function MentionsLegalesPage() {
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">1. Éditeur du site</h2>
           <p>Nom commercial : {BRAND_NAME}</p>
-          <p>Identité juridique / Raison sociale : [À COMPLÉTER : Nom / Prénom ou dénomination sociale]</p>
+          <p>
+            Identité juridique / Raison sociale : [À COMPLÉTER : Nom / Prénom ou dénomination
+            sociale]
+          </p>
           <p>Forme juridique : [À COMPLÉTER : Auto-entrepreneur / SASU / SARL / etc.]</p>
           <p>Numéro SIRET / SIREN : [À COMPLÉTER : Numéro SIRET]</p>
           <p>Adresse du siège social : [À COMPLÉTER : Adresse postale complète]</p>
           <p>Directeur de la publication : [À COMPLÉTER : Nom et prénom]</p>
           <p>Email de contact : {CONTACT_EMAIL}</p>
-          <p>Numéro de TVA intracommunautaire : [À COMPLÉTER ou mention « TVA non applicable, art. 293 B du CGI »]</p>
+          <p>
+            Numéro de TVA intracommunautaire : [À COMPLÉTER ou mention « TVA non applicable, art.
+            293 B du CGI »]
+          </p>
         </section>
 
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">2. Hébergement</h2>
-          <p>Hébergeur de l'application : [À COMPLÉTER : Dénomination sociale, adresse et contact de l'hébergeur retenu lors de la publication]</p>
+          <p>
+            Hébergeur de l'application : [À COMPLÉTER : Dénomination sociale, adresse et contact de
+            l'hébergeur retenu lors de la publication]
+          </p>
         </section>
 
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">3. Propriété intellectuelle</h2>
           <p>
             [À FAIRE VALIDER] Tous les éléments du site {BRAND_NAME} (textes, visuels, marque,
-            interface) sont protégés par le droit de la propriété intellectuelle. Les droits relatifs
-            aux vidéos livrées aux clients sont précisés dans les Conditions Générales de Vente.
+            interface) sont protégés par le droit de la propriété intellectuelle. Les droits
+            relatifs aux vidéos livrées aux clients sont précisés dans les Conditions Générales de
+            Vente.
           </p>
         </section>
       </div>

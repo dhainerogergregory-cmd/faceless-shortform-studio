@@ -79,7 +79,9 @@ function CommanderPage() {
     const valid: File[] = [];
     for (const file of selected) {
       if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
-        setErrorMsg(`Format refusé pour « ${file.name} » : seules les images et vidéos sont acceptées.`);
+        setErrorMsg(
+          `Format refusé pour « ${file.name} » : seules les images et vidéos sont acceptées.`,
+        );
         continue;
       }
       if (file.size > MAX_FILE_SIZE_BYTES) {
@@ -112,6 +114,7 @@ function CommanderPage() {
     setSubmitting(true);
     try {
       const created = await createOrder({ data: parsed.data });
+      const failedFiles: string[] = [];
 
       for (const file of files) {
         const safeName = `${crypto.randomUUID().slice(0, 8)}-${sanitizeFileName(file.name)}`;
@@ -121,10 +124,10 @@ function CommanderPage() {
           .upload(storagePath, file, { contentType: file.type, upsert: false });
 
         if (uploadErr) {
-          toast.error(`Échec d'envoi pour « ${file.name} ».`);
+          failedFiles.push(file.name);
           continue;
         }
-        await supabase.from("order_files").insert({
+        const { error: metadataErr } = await supabase.from("order_files").insert({
           order_id: created.id,
           user_id: authUser.id,
           storage_path: storagePath,
@@ -132,10 +135,19 @@ function CommanderPage() {
           mime_type: file.type || null,
           size_bytes: file.size,
         });
+        if (metadataErr) {
+          failedFiles.push(file.name);
+        }
       }
 
       await queryClient.invalidateQueries({ queryKey: ["my-orders"] });
-      toast.success("Commande enregistrée !");
+      if (failedFiles.length > 0) {
+        toast.warning(
+          `Commande enregistrée, mais ${failedFiles.length} fichier(s) n'ont pas pu être joints : ${failedFiles.join(", ")}.`,
+        );
+      } else {
+        toast.success("Commande enregistrée !");
+      }
       await navigate({ to: "/commandes/$orderId", params: { orderId: created.id } });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Impossible d'enregistrer la commande.");
@@ -155,7 +167,9 @@ function CommanderPage() {
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-foreground">1. Choisissez votre forfait</legend>
+            <legend className="text-sm font-semibold text-foreground">
+              1. Choisissez votre forfait
+            </legend>
             <div className="grid gap-3 sm:grid-cols-3">
               {OFFERS.map((offer) => {
                 const selected = plan === offer.id;
@@ -256,7 +270,9 @@ function CommanderPage() {
                 maxLength={3000}
                 required
               />
-              <p className="text-xs text-muted-foreground">{idea.trim().length} / 3000 caractères</p>
+              <p className="text-xs text-muted-foreground">
+                {idea.trim().length} / 3000 caractères
+              </p>
             </div>
 
             <div className="space-y-1.5">

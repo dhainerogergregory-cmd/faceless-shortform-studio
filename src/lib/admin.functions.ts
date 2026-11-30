@@ -96,9 +96,7 @@ export const adminUpdateOrderFn = createServerFn({ method: "POST" })
     }
 
     if (
-      (data.status === "payee" ||
-        data.status === "en_preparation" ||
-        data.status === "terminee") &&
+      (data.status === "payee" || data.status === "en_preparation" || data.status === "terminee") &&
       !existing.payment_verified_at
     ) {
       throw new Error(

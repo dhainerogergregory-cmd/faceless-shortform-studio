@@ -1,8 +1,12 @@
 # ViralAI Studio — remaining work
 
-- [ ] Correct the admin identifier to bijou62300@sfr.fr in app code and automatic role assignment.
-- [ ] Audit customer/admin authorization, private storage, payment rules, and order delivery paths.
-- [ ] Add focused tests for business and security rules; run tests and static checks.
-- [ ] Exercise public, authentication, customer order/upload, and admin denial flows in the browser on mobile and desktop.
-- [ ] Fix issues found, verify the final build, and commit without publishing.
-- [ ] Report only the secure setup steps still requiring the account owner.
+- [x] Correct the admin identifier to bijou62300@sfr.fr in app code and automatic role assignment.
+- [x] Audit customer/admin authorization, private storage, payment rules, and order delivery paths.
+- [x] Add focused tests for business and security rules; run tests and static checks.
+- [x] Exercise public, authentication, customer order/upload, admin management, cross-customer privacy, PWA, and sign-out flows on mobile and desktop.
+- [x] Fix issues found, verify the final build, and save without publishing.
+- [x] Give the user a precise list of everything still unconfigured, with the exact editor location for each required action.
+- [ ] Owner action: create and confirm the bijou62300@sfr.fr account in Backend → Users → Add user; blocked because only the owner should choose its password.
+- [ ] Owner action: enter genuine bank details in Admin → Paramètres de virement; blocked because no bank details may be invented or requested in chat.
+- [ ] Complete Mentions légales, Confidentialité/RGPD, and CGV from the owner’s answers; waiting for real legal identity, business, tax, and retention details.
+- [ ] Owner action: have the completed legal texts reviewed before commercial publication.

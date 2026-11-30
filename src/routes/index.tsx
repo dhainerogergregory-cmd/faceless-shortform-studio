@@ -50,8 +50,7 @@ function Index() {
             Studio de création verticale sans visage
           </p>
           <h1 className="max-w-4xl text-5xl font-bold leading-[1.03] text-foreground sm:text-6xl lg:text-7xl">
-            Tes idées. Nos créations.{" "}
-            <span className="text-neon-gradient">Ton impact.</span>
+            Tes idées. Nos créations. <span className="text-neon-gradient">Ton impact.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Nous créons manuellement vos vidéos verticales pour TikTok, Instagram Reels et YouTube
@@ -79,8 +78,8 @@ function Index() {
             <Sparkles className="size-6 text-neon-violet" aria-hidden="true" />
             <h2 className="text-xl font-semibold text-foreground">Création humaine sur brief</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Les vidéos ne sont pas générées automatiquement par l'application : chaque commande est
-              réalisée manuellement à partir de votre idée, de votre style et de vos fichiers.
+              Les vidéos ne sont pas générées automatiquement par l'application : chaque commande
+              est réalisée manuellement à partir de votre idée, de votre style et de vos fichiers.
             </p>
           </div>
           <div className="space-y-2.5">
@@ -149,18 +148,17 @@ function Index() {
                   <ul className="space-y-2.5 text-sm text-muted-foreground">
                     {offer.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-neon-blue" aria-hidden="true" />
+                        <Check
+                          className="mt-0.5 size-4 shrink-0 text-neon-blue"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </CardContent>
                 <CardFooter>
-                  <Button
-                    variant={offer.featured ? "neon" : "glass"}
-                    className="w-full"
-                    asChild
-                  >
+                  <Button variant={offer.featured ? "neon" : "glass"} className="w-full" asChild>
                     <Link to="/commander" search={{ plan: offer.id }}>
                       Choisir {offer.name}
                     </Link>

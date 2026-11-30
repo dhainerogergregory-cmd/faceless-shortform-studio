@@ -21,7 +21,10 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
   head: () => ({
     meta: [
       { title: `Espace client — ${BRAND_NAME}` },
-      { name: "description", content: "Suivez vos commandes de vidéos et récupérez vos livraisons." },
+      {
+        name: "description",
+        content: "Suivez vos commandes de vidéos et récupérez vos livraisons.",
+      },
       { property: "og:title", content: `Espace client — ${BRAND_NAME}` },
       { property: "og:description", content: "Suivi de commandes ViralAI Studio." },
       { property: "og:type", content: "website" },
@@ -35,7 +38,12 @@ function EspaceClientPage() {
   const listOrders = useServerFn(listMyOrdersFn);
   const getSignedUrl = useServerFn(getSignedFileUrlFn);
 
-  const { data: orders, isLoading, error, refetch } = useQuery({
+  const {
+    data: orders,
+    isLoading,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ["my-orders"],
     queryFn: () => listOrders(),
   });
@@ -84,7 +92,9 @@ function EspaceClientPage() {
         ) : !orders || orders.length === 0 ? (
           <div className="studio-panel mt-8 flex flex-col items-center rounded-2xl px-6 py-14 text-center">
             <Film className="size-10 text-neon-violet" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-semibold text-foreground">Aucune commande pour le moment</h2>
+            <h2 className="mt-4 text-xl font-semibold text-foreground">
+              Aucune commande pour le moment
+            </h2>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">
               Choisissez un forfait (Starter 9 €, Creator 19 € ou Pro 29 €) et décrivez votre idée
               pour démarrer votre première création sans visage.

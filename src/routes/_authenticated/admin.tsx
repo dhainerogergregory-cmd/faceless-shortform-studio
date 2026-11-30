@@ -125,7 +125,8 @@ function AdminPage() {
   }
 
   const orders = ordersQuery.data ?? [];
-  const filtered = statusFilter === "all" ? orders : orders.filter((o) => o.status === statusFilter);
+  const filtered =
+    statusFilter === "all" ? orders : orders.filter((o) => o.status === statusFilter);
   const configured = isPaymentConfigured({ beneficiary, iban });
 
   return (
@@ -183,7 +184,9 @@ function AdminPage() {
                   <AdminOrderCard
                     key={order.id}
                     order={order}
-                    onChanged={() => void queryClient.invalidateQueries({ queryKey: ["admin-orders"] })}
+                    onChanged={() =>
+                      void queryClient.invalidateQueries({ queryKey: ["admin-orders"] })
+                    }
                   />
                 ))}
               </div>
@@ -191,7 +194,10 @@ function AdminPage() {
           </TabsContent>
 
           <TabsContent value="bank" className="mt-6">
-            <form onSubmit={handleSaveBank} className="studio-panel max-w-2xl space-y-4 rounded-2xl p-6">
+            <form
+              onSubmit={handleSaveBank}
+              className="studio-panel max-w-2xl space-y-4 rounded-2xl p-6"
+            >
               <h2 className="flex items-center gap-2 text-xl font-semibold text-foreground">
                 <Landmark className="size-5 text-neon-blue" aria-hidden="true" />
                 Coordonnées de virement bancaire
@@ -222,11 +228,7 @@ function AdminPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="bank-bic">BIC (optionnel)</Label>
-                  <Input
-                    id="bank-bic"
-                    value={bic}
-                    onChange={(e) => setBic(e.target.value)}
-                  />
+                  <Input id="bank-bic" value={bic} onChange={(e) => setBic(e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="bank-name">Nom de la banque (optionnel)</Label>

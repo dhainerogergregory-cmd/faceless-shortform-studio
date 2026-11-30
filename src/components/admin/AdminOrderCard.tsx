@@ -137,7 +137,12 @@ export function AdminOrderCard({
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={order.status} />
           {!order.payment_verified_at ? (
-            <Button variant="neon" size="sm" disabled={busy} onClick={() => void handleVerifyPayment()}>
+            <Button
+              variant="neon"
+              size="sm"
+              disabled={busy}
+              onClick={() => void handleVerifyPayment()}
+            >
               <CheckCircle2 className="size-4" aria-hidden="true" />
               Valider le virement
             </Button>
@@ -150,14 +155,23 @@ export function AdminOrderCard({
       </div>
 
       <div className="grid gap-3 text-xs text-muted-foreground sm:grid-cols-3">
-        <div>Univers : <strong className="text-foreground">{getUniverseLabel(order.universe)}</strong></div>
-        <div>Plateforme : <strong className="text-foreground">{getPlatformLabel(order.platform)}</strong></div>
-        <div>Style : <strong className="text-foreground">{getStyleLabel(order.style)}</strong></div>
+        <div>
+          Univers : <strong className="text-foreground">{getUniverseLabel(order.universe)}</strong>
+        </div>
+        <div>
+          Plateforme :{" "}
+          <strong className="text-foreground">{getPlatformLabel(order.platform)}</strong>
+        </div>
+        <div>
+          Style : <strong className="text-foreground">{getStyleLabel(order.style)}</strong>
+        </div>
       </div>
 
       <div className="space-y-2 rounded-xl border border-border bg-background/60 p-4 text-sm">
         <p className="whitespace-pre-wrap text-foreground">{order.idea}</p>
-        {order.notes && <p className="whitespace-pre-wrap text-xs text-muted-foreground">Notes : {order.notes}</p>}
+        {order.notes && (
+          <p className="whitespace-pre-wrap text-xs text-muted-foreground">Notes : {order.notes}</p>
+        )}
       </div>
 
       {order.order_files.length > 0 && (
@@ -253,7 +267,13 @@ export function AdminOrderCard({
               </Button>
             )}
           </div>
-          <Button type="button" variant="neon" size="sm" disabled={busy} onClick={() => void handleSave()}>
+          <Button
+            type="button"
+            variant="neon"
+            size="sm"
+            disabled={busy}
+            onClick={() => void handleSave()}
+          >
             <Save className="size-4" aria-hidden="true" />
             Enregistrer
           </Button>

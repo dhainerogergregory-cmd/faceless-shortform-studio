@@ -109,7 +109,11 @@ function ResetPasswordPage() {
                 required
               />
             </div>
-            {errorMsg && <p role="alert" className="text-sm text-destructive">{errorMsg}</p>}
+            {errorMsg && (
+              <p role="alert" className="text-sm text-destructive">
+                {errorMsg}
+              </p>
+            )}
             <Button type="submit" variant="neon" className="w-full" disabled={busy}>
               {busy ? "Mise à jour..." : "Enregistrer le mot de passe"}
             </Button>

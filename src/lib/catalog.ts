@@ -6,12 +6,7 @@ export const CONTACT_EMAIL = "bijou62300@sfr.fr";
 export const ADMIN_EMAIL = "bijou62300@sfr.fr";
 
 export type OrderPlanId = "starter" | "creator" | "pro";
-export type OrderStatus =
-  | "recue"
-  | "paiement_a_verifier"
-  | "payee"
-  | "en_preparation"
-  | "terminee";
+export type OrderStatus = "recue" | "paiement_a_verifier" | "payee" | "en_preparation" | "terminee";
 
 export interface OfferPlan {
   id: OrderPlanId;
@@ -114,11 +109,7 @@ export const ORDER_STATUS_META: Record<
     label: string;
     stepIndex: number;
     badgeVariant:
-      | "statusRecue"
-      | "statusVerifier"
-      | "statusPayee"
-      | "statusPrep"
-      | "statusTerminee";
+      "statusRecue" | "statusVerifier" | "statusPayee" | "statusPrep" | "statusTerminee";
     description: string;
   }
 > = {

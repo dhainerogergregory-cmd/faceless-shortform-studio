@@ -28,11 +28,7 @@ import {
   OFFER_BY_ID,
   ORDER_STATUS_META,
 } from "@/lib/catalog";
-import {
-  declareTransferSentFn,
-  getMyOrderFn,
-  getSignedFileUrlFn,
-} from "@/lib/orders.functions";
+import { declareTransferSentFn, getMyOrderFn, getSignedFileUrlFn } from "@/lib/orders.functions";
 
 export const Route = createFileRoute("/_authenticated/commandes/$orderId")({
   head: () => ({
@@ -40,7 +36,8 @@ export const Route = createFileRoute("/_authenticated/commandes/$orderId")({
       { title: `Confirmation & suivi de commande — ${BRAND_NAME}` },
       {
         name: "description",
-        content: "Détails de votre commande, instructions de virement bancaire et suivi de livraison.",
+        content:
+          "Détails de votre commande, instructions de virement bancaire et suivi de livraison.",
       },
       { property: "og:title", content: `Commande — ${BRAND_NAME}` },
       { property: "og:description", content: "Suivi de commande et instructions de virement." },
@@ -172,7 +169,9 @@ function OrderDetailPage() {
               {order.delivery_file_path && (
                 <Button
                   variant="glass"
-                  onClick={() => void openPrivateFile("order-deliveries", order.delivery_file_path!)}
+                  onClick={() =>
+                    void openPrivateFile("order-deliveries", order.delivery_file_path!)
+                  }
                 >
                   <Download className="size-4" aria-hidden="true" />
                   Télécharger le fichier livré
@@ -191,8 +190,9 @@ function OrderDetailPage() {
             Aucun paiement par carte bancaire, pas de PayPal et aucun prélèvement automatique.
             Effectuez un virement de <strong className="text-foreground">{offer.priceEur} €</strong>{" "}
             en indiquant impérativement votre référence{" "}
-            <strong className="font-mono text-foreground">{order.reference}</strong> dans le libellé.
-            La production démarre uniquement après validation manuelle du virement par l'administrateur.
+            <strong className="font-mono text-foreground">{order.reference}</strong> dans le
+            libellé. La production démarre uniquement après validation manuelle du virement par
+            l'administrateur.
           </p>
 
           {paymentSettings ? (
@@ -214,7 +214,11 @@ function OrderDetailPage() {
                     aria-label="Copier l'IBAN"
                     onClick={() => void copyValue("iban", paymentSettings.iban ?? "")}
                   >
-                    {copiedKey === "iban" ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                    {copiedKey === "iban" ? (
+                      <Check className="size-3.5" />
+                    ) : (
+                      <Copy className="size-3.5" />
+                    )}
                   </Button>
                 </div>
               </div>
@@ -241,7 +245,11 @@ function OrderDetailPage() {
                     aria-label="Copier la référence"
                     onClick={() => void copyValue("ref", order.reference)}
                   >
-                    {copiedKey === "ref" ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                    {copiedKey === "ref" ? (
+                      <Check className="size-3.5" />
+                    ) : (
+                      <Copy className="size-3.5" />
+                    )}
                   </Button>
                 </div>
               </div>
@@ -288,11 +296,15 @@ function OrderDetailPage() {
           <dl className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-border bg-background/50 p-3">
               <dt className="text-xs text-muted-foreground">Univers</dt>
-              <dd className="mt-0.5 font-medium text-foreground">{getUniverseLabel(order.universe)}</dd>
+              <dd className="mt-0.5 font-medium text-foreground">
+                {getUniverseLabel(order.universe)}
+              </dd>
             </div>
             <div className="rounded-lg border border-border bg-background/50 p-3">
               <dt className="text-xs text-muted-foreground">Plateforme</dt>
-              <dd className="mt-0.5 font-medium text-foreground">{getPlatformLabel(order.platform)}</dd>
+              <dd className="mt-0.5 font-medium text-foreground">
+                {getPlatformLabel(order.platform)}
+              </dd>
             </div>
             <div className="rounded-lg border border-border bg-background/50 p-3">
               <dt className="text-xs text-muted-foreground">Style</dt>
@@ -329,7 +341,9 @@ function OrderDetailPage() {
                     <span className="flex min-w-0 items-center gap-2 truncate text-foreground">
                       <FileIcon className="size-4 shrink-0 text-neon-blue" aria-hidden="true" />
                       <span className="truncate">{f.file_name}</span>
-                      <span className="text-muted-foreground">({formatFileSize(f.size_bytes)})</span>
+                      <span className="text-muted-foreground">
+                        ({formatFileSize(f.size_bytes)})
+                      </span>
                     </span>
                     <Button
                       variant="ghost"
