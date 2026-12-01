@@ -8,6 +8,7 @@ import {
   LEGAL_ADDRESS,
   LEGAL_ENTITY_NAME,
   LEGAL_FORM,
+  LEGAL_SIRET,
 } from "@/lib/catalog";
 
 export const Route = createFileRoute("/cgv")({
@@ -35,8 +36,8 @@ function CgvPage() {
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
           Ces Conditions Générales de Vente sont un modèle indicatif. Elles doivent être complétées
-          (SIRET, code postal, délais de livraison, droit de rétractation, médiation consommation)
-          et validées par un juriste avant toute vente réelle.
+          (mention de TVA, délais de livraison, droit de rétractation, médiation consommation) et
+          validées par un juriste avant toute vente réelle.
         </AlertDescription>
       </Alert>
 
@@ -51,8 +52,8 @@ function CgvPage() {
             Prestataire : {LEGAL_ENTITY_NAME}, {LEGAL_FORM}, exerçant sous le nom commercial{" "}
             {BRAND_NAME}.
           </p>
-          <p>SIRET : [À COMPLÉTER]</p>
-          <p>Adresse postale : {LEGAL_ADDRESS} [À COMPLÉTER : code postal]</p>
+          <p>SIRET : {LEGAL_SIRET}</p>
+          <p>Adresse postale : {LEGAL_ADDRESS}</p>
           <p>
             Objet : création semi-manuelle de vidéos verticales sans visage (TikTok, Instagram
             Reels, YouTube Shorts) réalisée à partir des consignes fournies par le client. Les

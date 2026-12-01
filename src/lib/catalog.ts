@@ -5,7 +5,8 @@ export const BRAND_SIGNATURE = "Tes idées. Nos créations. Ton impact.";
 export const CONTACT_EMAIL = "bijou62300@sfr.fr";
 export const ADMIN_EMAIL = "bijou62300@sfr.fr";
 export const LEGAL_ENTITY_NAME = "Roger Gregory Dhaine";
-export const LEGAL_ADDRESS = "3 rue Daniel François Auber, Lens";
+export const LEGAL_ADDRESS = "3 rue Daniel François Auber, 62300 Lens";
+export const LEGAL_SIRET = "952 224 731 00010";
 export const LEGAL_FORM = "Entrepreneur individuel (auto-entrepreneur)";
 
 export type OrderPlanId = "starter" | "creator" | "pro";

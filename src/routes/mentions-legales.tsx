@@ -8,6 +8,7 @@ import {
   LEGAL_ADDRESS,
   LEGAL_ENTITY_NAME,
   LEGAL_FORM,
+  LEGAL_SIRET,
 } from "@/lib/catalog";
 
 export const Route = createFileRoute("/mentions-legales")({
@@ -35,8 +36,8 @@ function MentionsLegalesPage() {
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
           Ce document est encore incomplet. Aucune donnée juridique n'a été inventée : les champs
-          entre crochets (SIRET, code postal, TVA, hébergeur) restent à compléter, puis ces mentions
-          doivent être validées par un professionnel du droit avant toute activité commerciale.
+          entre crochets (TVA, hébergeur) restent à compléter, puis ces mentions doivent être
+          validées par un professionnel du droit avant toute activité commerciale.
         </AlertDescription>
       </Alert>
 
@@ -48,8 +49,8 @@ function MentionsLegalesPage() {
           <p>Nom commercial : {BRAND_NAME}</p>
           <p>Identité juridique : {LEGAL_ENTITY_NAME}</p>
           <p>Forme juridique : {LEGAL_FORM}</p>
-          <p>Numéro SIRET / SIREN : [À COMPLÉTER : Numéro SIRET]</p>
-          <p>Adresse de l'activité : {LEGAL_ADDRESS} [À COMPLÉTER : code postal]</p>
+          <p>Numéro SIRET : {LEGAL_SIRET}</p>
+          <p>Adresse de l'activité : {LEGAL_ADDRESS}</p>
           <p>Directeur de la publication : {LEGAL_ENTITY_NAME}</p>
           <p>Email de contact : {CONTACT_EMAIL}</p>
           <p>

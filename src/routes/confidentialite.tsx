@@ -37,9 +37,9 @@ function ConfidentialitePage() {
         <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
-          Cette politique de confidentialité est un modèle RGPD à compléter avec votre code postal,
-          vos durées exactes de conservation et vos sous-traitants, puis à faire valider avant toute
-          exploitation commerciale.
+          Cette politique de confidentialité est un modèle RGPD à compléter avec vos durées exactes
+          de conservation et vos sous-traitants, puis à faire valider avant toute exploitation
+          commerciale.
         </AlertDescription>
       </Alert>
 
@@ -53,7 +53,7 @@ function ConfidentialitePage() {
           <p>
             Responsable : {LEGAL_ENTITY_NAME}, {LEGAL_FORM}
           </p>
-          <p>Adresse postale : {LEGAL_ADDRESS} [À COMPLÉTER : code postal]</p>
+          <p>Adresse postale : {LEGAL_ADDRESS}</p>
           <p>Contact RGPD : {CONTACT_EMAIL}</p>
         </section>
 
