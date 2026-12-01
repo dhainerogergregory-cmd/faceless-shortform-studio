@@ -6,7 +6,7 @@
 - [x] Exercise public, authentication, customer order/upload, admin management, cross-customer privacy, PWA, and sign-out flows on mobile and desktop.
 - [x] Fix issues found, verify the final build, and save without publishing.
 - [x] Give the user a precise list of everything still unconfigured, with the exact editor location for each required action.
-- [ ] Owner action: create and confirm the bijou62300@sfr.fr account in Backend → Users → Add user; blocked because only the owner should choose its password.
+- [x] Admin account bijou62300@sfr.fr created, confirmed and holding the admin role (checked in the database).
 - [ ] Owner action: enter genuine bank details in Admin → Paramètres de virement; blocked because no bank details may be invented or requested in chat.
 - [x] Legal pages: publisher name and legal form filled in from the owner’s answers.
 - [ ] Complete remaining legal fields (VAT mention, host, delivery times, withdrawal, mediator, retention); waiting for the owner’s answers.
