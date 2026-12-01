@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/catalog";
+import {
+  BRAND_NAME,
+  CONTACT_EMAIL,
+  LEGAL_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  LEGAL_FORM,
+} from "@/lib/catalog";
 
 export const Route = createFileRoute("/cgv")({
   head: () => ({
@@ -29,7 +35,7 @@ function CgvPage() {
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
           Ces Conditions Générales de Vente sont un modèle indicatif. Elles doivent être complétées
-          (identité juridique, délais de livraison, droit de rétractation, médiation consommation)
+          (SIRET, code postal, délais de livraison, droit de rétractation, médiation consommation)
           et validées par un juriste avant toute vente réelle.
         </AlertDescription>
       </Alert>
@@ -42,8 +48,11 @@ function CgvPage() {
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">1. Prestataire et objet</h2>
           <p>
-            Prestataire : [À COMPLÉTER : Identité légale, SIRET, adresse postale] — {BRAND_NAME}.
+            Prestataire : {LEGAL_ENTITY_NAME}, {LEGAL_FORM}, exerçant sous le nom commercial{" "}
+            {BRAND_NAME}.
           </p>
+          <p>SIRET : [À COMPLÉTER]</p>
+          <p>Adresse postale : {LEGAL_ADDRESS} [À COMPLÉTER : code postal]</p>
           <p>
             Objet : création semi-manuelle de vidéos verticales sans visage (TikTok, Instagram
             Reels, YouTube Shorts) réalisée à partir des consignes fournies par le client. Les

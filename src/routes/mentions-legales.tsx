@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/catalog";
+import {
+  BRAND_NAME,
+  CONTACT_EMAIL,
+  LEGAL_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  LEGAL_FORM,
+} from "@/lib/catalog";
 
 export const Route = createFileRoute("/mentions-legales")({
   head: () => ({
@@ -28,9 +34,9 @@ function MentionsLegalesPage() {
         <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
-          Ce document est un modèle indicatif. Aucune donnée juridique (identité, SIRET, adresse)
-          n'a été inventée. Complétez chaque champ entre crochets et faites valider ces mentions par
-          un professionnel du droit avant toute activité commerciale.
+          Ce document est encore incomplet. Aucune donnée juridique n'a été inventée : les champs
+          entre crochets (SIRET, code postal, TVA, hébergeur) restent à compléter, puis ces mentions
+          doivent être validées par un professionnel du droit avant toute activité commerciale.
         </AlertDescription>
       </Alert>
 
@@ -40,14 +46,11 @@ function MentionsLegalesPage() {
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">1. Éditeur du site</h2>
           <p>Nom commercial : {BRAND_NAME}</p>
-          <p>
-            Identité juridique / Raison sociale : [À COMPLÉTER : Nom / Prénom ou dénomination
-            sociale]
-          </p>
-          <p>Forme juridique : [À COMPLÉTER : Auto-entrepreneur / SASU / SARL / etc.]</p>
+          <p>Identité juridique : {LEGAL_ENTITY_NAME}</p>
+          <p>Forme juridique : {LEGAL_FORM}</p>
           <p>Numéro SIRET / SIREN : [À COMPLÉTER : Numéro SIRET]</p>
-          <p>Adresse du siège social : [À COMPLÉTER : Adresse postale complète]</p>
-          <p>Directeur de la publication : [À COMPLÉTER : Nom et prénom]</p>
+          <p>Adresse de l'activité : {LEGAL_ADDRESS} [À COMPLÉTER : code postal]</p>
+          <p>Directeur de la publication : {LEGAL_ENTITY_NAME}</p>
           <p>Email de contact : {CONTACT_EMAIL}</p>
           <p>
             Numéro de TVA intracommunautaire : [À COMPLÉTER ou mention « TVA non applicable, art.

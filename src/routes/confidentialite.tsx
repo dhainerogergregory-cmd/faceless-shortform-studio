@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/catalog";
+import {
+  BRAND_NAME,
+  CONTACT_EMAIL,
+  LEGAL_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  LEGAL_FORM,
+} from "@/lib/catalog";
 
 export const Route = createFileRoute("/confidentialite")({
   head: () => ({
@@ -31,9 +37,9 @@ function ConfidentialitePage() {
         <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
-          Cette politique de confidentialité est un modèle RGPD à compléter avec votre identité
-          juridique, vos durées exactes de conservation et vos sous-traitants, puis à faire valider
-          avant toute exploitation commerciale.
+          Cette politique de confidentialité est un modèle RGPD à compléter avec votre code postal,
+          vos durées exactes de conservation et vos sous-traitants, puis à faire valider avant toute
+          exploitation commerciale.
         </AlertDescription>
       </Alert>
 
@@ -44,7 +50,10 @@ function ConfidentialitePage() {
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">1. Responsable de traitement</h2>
-          <p>Responsable : [À COMPLÉTER : Identité légale et adresse postale]</p>
+          <p>
+            Responsable : {LEGAL_ENTITY_NAME}, {LEGAL_FORM}
+          </p>
+          <p>Adresse postale : {LEGAL_ADDRESS} [À COMPLÉTER : code postal]</p>
           <p>Contact RGPD : {CONTACT_EMAIL}</p>
         </section>
 
