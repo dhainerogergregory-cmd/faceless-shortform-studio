@@ -62,8 +62,9 @@ function MentionsLegalesPage() {
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">2. Hébergement</h2>
           <p>
-            Hébergeur de l'application : [À COMPLÉTER : Dénomination sociale, adresse et contact de
-            l'hébergeur retenu lors de la publication]
+            Hébergeur de l'application : Lovable (https://lovable.dev), qui héberge le site sur sa
+            propre infrastructure. [À COMPLÉTER : dénomination sociale et adresse postale de
+            l'hébergeur, à reprendre depuis ses conditions d'utilisation]
           </p>
         </section>
 

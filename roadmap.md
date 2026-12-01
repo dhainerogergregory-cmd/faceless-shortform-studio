@@ -9,5 +9,6 @@
 - [x] Admin account bijou62300@sfr.fr created, confirmed and holding the admin role (checked in the database).
 - [ ] Owner action: enter genuine bank details in Admin → Paramètres de virement; blocked because no bank details may be invented or requested in chat.
 - [x] Legal pages: publisher name and legal form filled in from the owner’s answers.
-- [ ] Complete remaining legal fields (VAT mention, host, delivery times, withdrawal, mediator, retention); waiting for the owner’s answers.
+- [x] Legal pages: withdrawal text drafted, host named (Lovable).
+- [ ] Complete remaining legal fields (VAT mention, delivery time, revisions, mediator, retention, host legal name/address); waiting for the owner’s answers to the five open questions.
 - [ ] Owner action: have the completed legal texts reviewed before commercial publication.

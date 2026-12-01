@@ -90,8 +90,13 @@ function CgvPage() {
           </h2>
           <p>Délais de réalisation et révisions : [À COMPLÉTER]</p>
           <p>
-            Droit de rétractation : [À COMPLÉTER / À FAIRE VALIDER selon les règles applicables aux
-            prestations personnalisées et aux consommateurs / professionnels].
+            Droit de rétractation [À FAIRE VALIDER] : le client consommateur dispose de 14 jours à
+            compter de sa commande pour se rétracter, sans avoir à donner de motif, en écrivant à{" "}
+            {CONTACT_EMAIL}. Si le client demande que la production commence avant la fin de ce
+            délai, il reste redevable de la part du service déjà réalisée, et le droit de
+            rétractation ne peut plus être exercé une fois le service entièrement exécuté avec son
+            accord préalable (articles L221-18, L221-25 et L221-28 du Code de la consommation). Les
+            clients professionnels ne bénéficient pas de ce droit.
           </p>
           <p>
             Médiateur de la consommation (pour clients consommateurs) : [À COMPLÉTER : coordonnées
