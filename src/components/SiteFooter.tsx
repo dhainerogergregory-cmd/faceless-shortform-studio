@@ -69,7 +69,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link to="/confidentialite" className="hover:text-foreground">
-                  Confidentialité & RGPD (modèle)
+                  Confidentialité & RGPD
                 </Link>
               </li>
               <li>
