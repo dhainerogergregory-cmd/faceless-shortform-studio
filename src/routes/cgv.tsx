@@ -36,8 +36,7 @@ function CgvPage() {
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
           Ces Conditions Générales de Vente sont un modèle indicatif. Elles doivent être complétées
-          (délais de livraison, retouches, médiation consommation) et validées par un juriste avant
-          toute vente réelle.
+          (médiation consommation) et validées par un juriste avant toute vente réelle.
         </AlertDescription>
       </Alert>
 
@@ -90,7 +89,14 @@ function CgvPage() {
           <h2 className="text-lg font-semibold text-foreground">
             4. Délais, livraison, rétractation et litiges
           </h2>
-          <p>Délais de réalisation et révisions : [À COMPLÉTER]</p>
+          <p>
+            Délai de livraison : les vidéos sont livrées dans l'espace client dans un délai de 7
+            jours à compter de la vérification du virement par l'administrateur.
+          </p>
+          <p>
+            Retouches : une demande de retouche est incluse par vidéo. Elle se demande par e-mail à{" "}
+            {CONTACT_EMAIL}.
+          </p>
           <p>
             Droit de rétractation [À FAIRE VALIDER] : le client consommateur dispose de 14 jours à
             compter de sa commande pour se rétracter, sans avoir à donner de motif, en écrivant à{" "}

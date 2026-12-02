@@ -11,5 +11,6 @@
 - [x] Legal pages: publisher name and legal form filled in from the owner’s answers.
 - [x] Legal pages: withdrawal text drafted, host named (Lovable).
 - [x] Legal pages: privacy policy supplied by the owner, VAT mention, host company and address.
-- [ ] CGV: delivery time, revisions and consumer mediator; waiting for the owner's answers to the three open questions.
+- [x] CGV: delivery time (7 days) and revisions (1 per video) filled in.
+- [ ] Owner action: join an approved consumer mediator, then give its name and contact details for the CGV.
 - [ ] Owner action: have the completed legal texts reviewed before commercial publication.
