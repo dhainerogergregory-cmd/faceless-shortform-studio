@@ -36,8 +36,8 @@ function CgvPage() {
         <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
           Ces Conditions Générales de Vente sont un modèle indicatif. Elles doivent être complétées
-          (mention de TVA, délais de livraison, droit de rétractation, médiation consommation) et
-          validées par un juriste avant toute vente réelle.
+          (délais de livraison, retouches, médiation consommation) et validées par un juriste avant
+          toute vente réelle.
         </AlertDescription>
       </Alert>
 
@@ -64,12 +64,14 @@ function CgvPage() {
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">2. Offres et tarifs</h2>
           <ul className="list-disc space-y-1 pl-5">
-            <li>
-              Starter : 4 vidéos/mois à 9 € [À COMPLÉTER : mention TTC ou HT / TVA non applicable]
-            </li>
+            <li>Starter : 4 vidéos/mois à 9 €</li>
             <li>Creator : 8 vidéos/mois à 19 €</li>
             <li>Pro : 12 vidéos/mois à 29 €</li>
           </ul>
+          <p>
+            Les prix sont indiqués en euros. TVA non applicable, article 293 B du CGI (franchise en
+            base de TVA).
+          </p>
         </section>
 
         <section className="studio-panel space-y-2 rounded-xl p-6">

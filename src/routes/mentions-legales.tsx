@@ -33,11 +33,10 @@ function MentionsLegalesPage() {
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
       <Alert className="mb-8 border-warning/50 bg-warning/10 text-foreground">
         <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
-        <AlertTitle>MODÈLE À COMPLÉTER / À FAIRE VALIDER</AlertTitle>
+        <AlertTitle>À FAIRE VALIDER</AlertTitle>
         <AlertDescription>
-          Ce document est encore incomplet. Aucune donnée juridique n'a été inventée : les champs
-          entre crochets (TVA, hébergeur) restent à compléter, puis ces mentions doivent être
-          validées par un professionnel du droit avant toute activité commerciale.
+          Aucune donnée juridique n'a été inventée. Les passages marqués « à faire valider » doivent
+          être relus par un professionnel du droit avant toute activité commerciale.
         </AlertDescription>
       </Alert>
 
@@ -53,18 +52,20 @@ function MentionsLegalesPage() {
           <p>Adresse de l'activité : {LEGAL_ADDRESS}</p>
           <p>Directeur de la publication : {LEGAL_ENTITY_NAME}</p>
           <p>Email de contact : {CONTACT_EMAIL}</p>
-          <p>
-            Numéro de TVA intracommunautaire : [À COMPLÉTER ou mention « TVA non applicable, art.
-            293 B du CGI »]
-          </p>
+          <p>TVA : TVA non applicable, article 293 B du CGI (franchise en base de TVA).</p>
         </section>
 
         <section className="studio-panel space-y-2 rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground">2. Hébergement</h2>
           <p>
-            Hébergeur de l'application : Lovable (https://lovable.dev), qui héberge le site sur sa
-            propre infrastructure. [À COMPLÉTER : dénomination sociale et adresse postale de
-            l'hébergeur, à reprendre depuis ses conditions d'utilisation]
+            Hébergeur de l'application : Lovable (https://lovable.dev), service édité par Lovable
+            Labs Sweden AB, Regeringsgatan 25, 111 53 Stockholm, Suède, qui héberge le site sur sa
+            propre infrastructure.
+          </p>
+          <p>
+            [À FAIRE VALIDER] Les conditions d'utilisation de Lovable désignent Lovable Labs
+            Incorporated (États-Unis) comme société contractante : la société à mentionner comme
+            hébergeur est à confirmer lors de la relecture juridique.
           </p>
         </section>
 
