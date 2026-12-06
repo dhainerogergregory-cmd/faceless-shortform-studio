@@ -31,7 +31,7 @@ Le workspace est sur le plan **Free** : 4 crédits IA et 20 crédits Cloud inclu
 
 Omni produit des clips de **3 à 15 secondes** : les vidéos de 20/30 s seront assemblées à partir de plusieurs clips ; l’extension native jusqu’à 30 s sera testée avant d’être promise. Le backend serverless ne pouvant exécuter FFmpeg comme un serveur classique, un service de rendu externe est nécessaire pour un montage fiable. Shotstack est privilégié au départ ; un serveur FFmpeg dédié sera réévalué à volume suffisant.
 
-Aucune musique ne sera annoncée « libre de droits » sans preuve. Source, licence et conditions seront enregistrées ; la licence devra couvrir la production pour des clients, pas uniquement les chaînes du propriétaire.
+Aucune musique ne sera annoncée « libre de droits » sans preuve : source et licence seront enregistrées, avec autorisation expresse de produire pour des clients.
 
 ## 4. Données, stockage et sécurité
 
@@ -48,7 +48,7 @@ Nouvelles tables avec RLS, grants minimaux et index :
 
 Buckets privés `project-media` et `video-renders`, chemins `{user_id}/{project_id}/...`, politiques propriétaire ou `has_role(admin)`, aucun accès anonyme. URL signées courtes, pas de cache partagé. Les webhooks valideront le corps et un jeton secret, puis **revérifieront le rendu auprès de Shotstack** avant écriture.
 
-Starter et les anciens prix seront supprimés du catalogue, des formulaires, pages publiques, tests, CGV et métadonnées PWA. Si des commandes apparaissaient avant l’implémentation, elles seraient archivées sans réafficher Starter commercialement.
+Starter et les anciens prix seront supprimés du catalogue, des formulaires, pages publiques, tests, CGV et métadonnées PWA. Toute commande créée d’ici là sera archivée sans réafficher Starter.
 
 ## 5. Parcours client et moteur de tâches
 
@@ -92,23 +92,12 @@ Avant chaque appel : estimation/réservation du coût, plafonds journalier et me
 
 ## 8. Réalisation, tests et publication
 
-### Étapes
-1. **Prototype privé mesuré** : SDK Gateway, clips 15 s 360p/720p, voix, transcription, musique test et rendu Shotstack sandbox ; aucune réussite affichée publiquement avant ces essais.
-2. Schéma, RLS, buckets, quotas transactionnels et nouvelle grille partout, textes légaux compris.
-3. Assistant, projets, imports, scripts/storyboards et historique.
-4. File de génération/montage, webhooks, versions, aperçu et téléchargement.
-5. Activation manuelle, admin des utilisateurs/quotas/tâches/coûts/stockage et anti-abus.
-6. Pilote fermé, rapport de coûts et validation du propriétaire.
+1. **Prototype privé** : SDK Gateway, clips 15 s 360p/720p, voix, transcription et rendu Shotstack sandbox ; aucune réussite annoncée avant mesure.
+2. Schéma/RLS/buckets, quotas transactionnels et nouvelle grille, textes légaux compris.
+3. Assistant, projets, imports, historique, puis génération/montage, versions et téléchargement.
+4. Activation manuelle et admin des utilisateurs, quotas, tâches, coûts et stockage.
+5. Pilote fermé, rapport de coûts et validation du propriétaire.
 
-### Tests obligatoires
-- Prix, durées, filigrane Free, quotas, 30 jours, expiration sans prélèvement, paiement admin seul, idempotence et restitution après échec.
-- Deux clients : conversations, projets, tâches, quotas, fichiers et URL d’autrui inaccessibles ; webhooks falsifiés/rejoués refusés.
-- Parcours mobile/desktop complet : imports limites, streaming, tâche longue, 402/403/429, reprise, aperçu et téléchargement.
-- Plusieurs mesures par durée/résolution avec retouche ; coûts réels et marge documentés.
-- PWA sans cache des médias privés, nettoyage à 90 jours, RGPD/CGV adaptés aux nouveaux sous-traitants et contenus IA.
+**Tests** : prix/durées/filigrane, quotas et 30 jours, expiration sans prélèvement, paiement admin seul, idempotence et restitution ; deux clients sans accès croisé aux conversations, tâches ou fichiers ; webhooks falsifiés/rejoués refusés ; parcours mobile/desktop avec erreurs 402/403/429 ; mesures réelles par durée/résolution avec retouche ; PWA sans cache privé, nettoyage à 90 jours et RGPD/CGV adaptés.
 
-### Conditions de publication
-1. Valider période et règles de retouche.
-2. Disposer de crédits suffisants, plafonds configurés, clé Shotstack et licence musicale validée.
-3. Accepter le rapport de coûts et réussir les tests de sécurité/parcours.
-4. Examiner l’aperçu puis décider explicitement de publier. Aucune publication automatique n’est incluse.
+**Avant publication** : valider période/retouches ; disposer de crédits, plafonds, clé Shotstack et licence musicale ; accepter les coûts et tests ; examiner l’aperçu puis autoriser explicitement la publication. Aucune publication automatique n’est incluse.
