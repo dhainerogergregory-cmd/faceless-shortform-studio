@@ -1,5 +1,12 @@
 # ViralAI Studio — remaining work
 
+## Phase 1 — expérience autonome
+- [ ] Replace the legacy plan catalog everywhere with provisional Free/Creator/Pro limits, preserving existing records and manual transfers.
+- [ ] Add private assistant history, project drafts, private media, server-side quotas, AI usage/cost records and task states without paid video generation.
+- [ ] Add mobile/desktop assistant UI and admin quota/task monitoring with clear provider-configuration states.
+- [ ] Add and run focused business/security tests, verify the preview, and document configuration and remaining external costs; do not publish.
+
+## Existing business and legal work
 - [x] Correct the admin identifier to bijou62300@sfr.fr in app code and automatic role assignment.
 - [x] Audit customer/admin authorization, private storage, payment rules, and order delivery paths.
 - [x] Add focused tests for business and security rules; run tests and static checks.
