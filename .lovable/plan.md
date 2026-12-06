@@ -1,103 +1,80 @@
-# Plan technique — ViralAI Studio autonome
+# Plan d’implémentation prudent — ViralAI Studio autonome
 
-## 1. Existant vérifié
+## Décision de périmètre
 
-**Déjà en place** : TanStack Start, identité visuelle, manifeste/icônes PWA et aide à l’installation ; authentification réelle ; compte admin confirmé ; espaces client et admin ; virement manuel avec référence et validation admin ; statuts et livraison privée.
+Construire une première phase privée et testable sans publier, sans modifier les tarifs/quotas affichés publiquement et sans appel IA payant. Les conversations multiples et leur historique seront persistés dans la base privée, avec une URL par conversation.
 
-La base contient `orders`, `order_files`, `payment_settings`, `user_roles`, toutes avec RLS. Les deux buckets sont privés, limités à 50 Mo/fichier, avec accès propriétaire/admin et liens signés de cinq minutes. Aucune commande n’est enregistrée : la grille peut être remplacée sans migrer de commandes historiques.
+Le texte, la voix et la vidéo du catalogue IA consomment des crédits : leur intégration active et tout test d’inférence attendent une validation explicite séparée. L’interface indiquera « génération non activée » au lieu de simuler une réponse ou une vidéo.
 
-**Absent actuellement** : appels IA, assistant, scripts/storyboards, génération, montage, voix, sous-titres, abonnements, quotas, coûts, file de tâches et webhooks. Aucun connecteur externe n’est configuré ; seuls `LOVABLE_API_KEY` et `LOVABLE_CRON_SECRET` sont présents.
+## Audit de l’existant
 
-Le workspace est sur le plan **Free** : 4 crédits IA et 20 crédits Cloud inclus mensuellement. Cela ne suffit pas à ouvrir les quotas proposés commercialement.
+### Déjà opérationnel
 
-## 2. Hypothèses à valider
+- TanStack Start, PWA, identité visuelle et navigation mobile.
+- Authentification réelle, espace client et administration protégée par rôle serveur.
+- Commandes persistées, virement manuel, validation admin et livraison.
+- Tables `orders`, `order_files`, `payment_settings`, `user_roles` avec RLS.
+- Buckets privés `order-uploads` et `order-deliveries`, 50 Mo/fichier, images/vidéos pour les imports.
+- Le compte admin autorisé et les paramètres de virement sont configurés.
 
-- Un « mois » est une **période glissante de 30 jours**. Free se renouvelle sans paiement ; Creator/Pro expirent sans prélèvement puis repassent en Free.
-- Une vidéo décomptée est une vidéo finale livrée. Les modifications du script avant génération sont limitées anti-abus ; une retouche de montage est incluse, mais toute régénération IA consomme un quota selon un barème fixé après le pilote.
-- Brouillons 360p, finaux 720p au lancement ; 1080p après validation de la marge.
-- Les prix/quotas restent provisoires. Aucun changement ne sera publié sans validation explicite ; le site public reste inchangé pendant les travaux.
+### Absent ou à renforcer
 
-## 3. Services indispensables et clés
+- Aucun assistant, historique de conversations, projet autonome, moteur de tâches, quota transactionnel ou journal de coûts.
+- Aucun montage MP4, voix off, sous-titres, musique, filigrane ou téléchargement de rendu autonome.
+- Seuls les secrets gérés `LOVABLE_API_KEY` et `LOVABLE_CRON_SECRET` existent ; aucun service de montage externe n’est configuré.
+- Les uploads actuels sont protégés par dossier utilisateur, mais les nouvelles données doivent aussi vérifier le projet propriétaire et borner taille, type, nombre et chemins.
+- Le linter signale deux fonctions privilégiées appelables par les comptes connectés (`has_role`, `declare_transfer_sent`). Leur accès est intentionnel et leurs conditions seront revérifiées ; les nouvelles fonctions sensibles seront limitées au rôle minimal.
 
-| Besoin | Solution | Configuration requise |
-|---|---|---|
-| Assistant, script, storyboard | `openai/gpt-6-astra`, streaming et JSON structuré via Lovable AI Gateway | Aucune clé OpenAI séparée |
-| Clips IA | `google/gemini-omni-1.2-flash` via Gateway | Modèle disponible au catalogue, mais aucun appel testé |
-| Voix off | `google/gemini-3.1-flash-tts-preview` | Aucune clé séparée ; coût audio à mesurer |
-| Sous-titres | Timing du script ; `openai/gpt-transcribe` pour les rushes parlés | Aucune clé séparée |
-| Montage, filigrane, mixage, MP4 | **Shotstack**, paiement à l’usage pour le pilote | Compte et `SHOTSTACK_API_KEY` dans **Project Settings → Secrets** |
-| Musique | Catalogue dont la licence couvre clients et automatisation ; Lyria seulement après validation juridique | Licence à choisir ; clé seulement si une API est retenue |
-| Tâches | Routes TanStack, webhook Shotstack, planificateur Cloud géré | Aucun service supplémentaire pour les notifications internes |
+## Modèles et coûts constatés, sans inférence
 
-Omni produit des clips de **3 à 15 secondes** : les vidéos de 20/30 s seront assemblées à partir de plusieurs clips ; l’extension native jusqu’à 30 s sera testée avant d’être promise. Le backend serverless ne pouvant exécuter FFmpeg comme un serveur classique, un service de rendu externe est nécessaire pour un montage fiable. Shotstack est privilégié au départ ; un serveur FFmpeg dédié sera réévalué à volume suffisant.
+Catalogue du workspace vérifié : `workspace_models: included`, 69 modèles. Disponibilité au catalogue ≠ test de génération réussi.
 
-Aucune musique ne sera annoncée « libre de droits » sans preuve : source et licence seront enregistrées, avec autorisation expresse de produire pour des clients.
+- Assistant/script : `openai/gpt-6-astra`, surfaces Responses et Chat Completions ; 0,00004 crédit/token texte entrant et 0,0002 sortant au premier palier. Exemple indicatif : 2 000 entrées + 1 000 sorties = 0,28 crédit.
+- Vidéo par tokens : `google/gemini-omni-1.2-flash`, sortie 0,000048 crédit/token. À 5 792 tokens/seconde en 720p : environ 4,17024 crédits pour 15 s, 5,56032 pour 20 s et 8,34048 pour 30 s, hors entrées et autres étapes.
+- Vidéo facturée à la seconde en 720p : `google/veo-3.1-lite` 0,2 crédit/s ; `google/veo-3.1-fast` 0,4 crédit/s ; `google/veo-3.1` 1,6 crédit/s. Une vidéo de 15/20/30 s coûte donc respectivement 3/4/6, 6/8/12 ou 24/32/48 crédits, hors autres étapes.
+- Voix : `google/gemini-3.1-flash-tts-preview`, 0,000004 crédit/token texte entrant et 0,00008/token audio sortant.
+- Transcription : `openai/gpt-transcribe`, 0,0003 crédit/seconde audio.
+- Musique : `google/lyria-3-clip-preview`, 0,16 crédit/requête ; licence et conditions d’usage commercial à valider avant promesse client.
 
-## 4. Données, stockage et sécurité
+Ces montants ne démontrent ni marge ni coût final : entrées, retouches, stockage, trafic, montage et échecs facturés restent à mesurer. Omni conserve des données côté fournisseur sur la surface vidéo ; les modalités de consentement et d’information devront être validées avant activation.
 
-Nouvelles tables avec RLS, grants minimaux et index :
+## Phase A — implémentable maintenant, sans appel payant
 
-- `subscription_periods` : formule, début/fin, statut, référence et vérification admin ; une seule période active par utilisateur.
-- `conversations`, `conversation_messages` : historique privé de l’assistant.
-- `video_projects` : brief, plateforme, durée, formule/filigrane figés, script/storyboard JSON, version courante.
-- `media_assets` : imports et médias générés, chemin, taille, durée, provenance et licence.
-- `video_versions` : aperçu, MP4, miniature, sous-titres, numéro et filigrane.
-- `generation_jobs` : état, fournisseur, identifiant distant, idempotence, bail, tentatives, coûts estimés/réels et erreur sûre.
-- `usage_ledger` : réservation, consommation, restitution et coût par opération/période.
-- `ai_controls` : pause et plafonds ; `admin_audit_log` : activations, ajustements et relances.
+1. **Données privées et routes**
+   - Ajouter `assistant_conversations`, `assistant_messages`, `video_projects`, `project_media`, `generation_jobs`, `usage_ledger`, `autonomous_plan_limits` et `ai_controls`.
+   - Grants minimaux, RLS propriétaire/admin, index et lectures propriétaire pour tous les états, y compris brouillons et erreurs.
+   - Routes privées `/assistant` et `/assistant/$conversationId` : liste de conversations, nouvelle conversation, historique restauré après rechargement, prompt enregistré et focus du champ.
+   - Nouveau projet lié à une conversation : texte ou médias importés, plateforme, durée et état. Prévisualisation/téléchargement visibles uniquement lorsqu’un vrai fichier existe.
 
-Buckets privés `project-media` et `video-renders`, chemins `{user_id}/{project_id}/...`, politiques propriétaire ou `has_role(admin)`, aucun accès anonyme. URL signées courtes, pas de cache partagé. Les webhooks valideront le corps et un jeton secret, puis **revérifieront le rendu auprès de Shotstack** avant écriture.
+2. **Imports et rendus privés**
+   - Nouveaux buckets privés `project-media` et `video-renders`, chemins `{user_id}/{project_id}/...`.
+   - Validation MIME, taille, quantité et propriété du projet ; liens signés courts après vérification serveur de la ligne média/rendu.
+   - Aucun montage ou MP4 fictif ; les boutons restent indisponibles avec leur raison.
 
-Starter et les anciens prix seront supprimés du catalogue, des formulaires, pages publiques, tests, CGV et métadonnées PWA. Toute commande créée d’ici là sera archivée sans réafficher Starter.
+3. **Quotas et coûts, verrouillés par défaut**
+   - Valeurs internes initiales : Free 2 vidéos/15 s/filigrane ; Creator 4/20 s/sans filigrane ; Pro 10/30 s/sans filigrane. Elles ne remplacent pas le catalogue public actuel.
+   - Paramètres admin modifiables, plafonds de coût et interrupteur global `generation_enabled = false`.
+   - Fonction transactionnelle avec verrouillage, clé d’idempotence et réservation avant toute tâche ; aucun dépassement de quota ni double débit concurrent.
+   - Journal `reserved / consumed / released` ; restitution sur échec confirmé, aucun renvoi automatique après résultat inconnu.
+   - Compteur privé dans l’espace client et vue admin des limites, usages et tâches.
 
-## 5. Parcours client et moteur de tâches
+4. **Tests et vérification**
+   - Tests des valeurs Free/Creator/Pro, durée, filigrane, quota, réservation/idempotence/restitution et refus tant que la génération est désactivée.
+   - Deux comptes de test : aucune lecture/écriture croisée des conversations, projets, tâches ou fichiers ; admin seul pour limites et tâches globales.
+   - Créer deux conversations, naviguer entre leurs URL, recharger et vérifier leur historique ; uploads et états vérifiés sur mobile et desktop.
+   - Tests, lint et contrôle du build ; commit local uniquement. Aucune publication.
 
-1. Tableau de bord mobile : formule, vidéos restantes, expiration, projets et tâches.
-2. Assistant façon ChatGPT : conversation persistée, import de photos/clips, clarification, script et storyboard modifiables.
-3. Bouton explicite **Générer**, avec durée, résolution, filigrane et quota affichés ; jamais de génération au chargement d’une page.
-4. Transaction atomique : vérifier période, quota, budget et limites, puis réserver avant tout appel payant.
-5. Pipeline asynchrone : médias → clips IA/rushes → voix → sous-titres → musique autorisée → montage Shotstack → contrôle → stockage privé.
-6. États `en file / génération / montage / prêt / échec / suspendu`, historique, prévisualisation et téléchargement signé.
-7. Modifications par conversation, nouvelles versions sans écrasement. Restitution du quota après échec technique confirmé non facturé ; aucun renvoi automatique après un résultat inconnu.
+## Phase B — après validation explicite des appels payants
 
-La file aura clé d’idempotence unique, bail expirant, lot borné et verrou anti-parallélisme. Webhooks d’abord ; réconciliation horaire bornée en secours (24 exécutions/jour maximum). Les erreurs 402/403 suspendront les appels et alerteront l’admin ; les 429 seront différés ; un refus de contenu terminera la tâche sans contournement.
+- Installer/configurer le SDK Gateway, générer les contrats du modèle choisi, puis activer d’abord le streaming texte avec coût journalisé, limites et arrêt utilisateur.
+- Script/storyboard structuré, modifications en langage naturel et versions sans écrasement.
+- Pilote vidéo borné : un appel explicite à la fois, estimation et plafond avant appel, sauvegarde du résultat et coût réel.
+- Montage MP4/filigrane/mixage : service externe compatible avec l’exécution serverless. Shotstack reste la piste proposée ; compte et `SHOTSTACK_API_KEY` seraient nécessaires dans **Project Settings → Secrets**, sans souscription ni appel avant autorisation.
+- Webhooks signés, revérification fournisseur, tâches asynchrones bornées et réconciliation ; musique uniquement avec licence client/commerciale documentée.
 
-## 6. Offres et activation manuelle
+## Critères avant toute publication
 
-| Offre | Prix | Quota provisoire | Durée | Filigrane |
-|---|---:|---:|---:|---|
-| Free | 0 € | 2 vidéos / 30 jours | 15 s | ViralAI |
-| Creator | 9,99 € | 4 vidéos / 30 jours | 20 s | Non |
-| Pro | 19,99 € | 10 vidéos / 30 jours | 30 s | Non |
-
-Free s’active après confirmation du compte, sans coordonnées bancaires, avec quotas serveur. Pour Creator/Pro : demande de période, virement avec référence, déclaration client, contrôle bancaire puis activation de 30 jours par l’admin. Aucun statut payé sans cette action. Renouvellement manuel, rappel interne avant expiration, historique et retour en Free. Aucun Stripe, PayPal, prélèvement ou recharge automatique.
-
-Limites initiales : une vidéo active par utilisateur, concurrence globale bornée, quotas de messages/fichiers, taille et durée validées côté serveur. Les seuils définitifs seront réglables après le pilote.
-
-## 7. Coûts et prévention des dépassements
-
-Catalogue Gateway vérifié le 6 décembre 2026. Omni coûte `0,000048` crédit/token vidéo ; Google indique 5 792 tokens/s en 720p [1](https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash). Le tableau couvre **uniquement la vidéo**, hors assistant, entrées, voix, musique, montage, Cloud et retouches.
-
-| Offre | 720p / vidéo | Quota complet / client |
-|---|---:|---:|
-| Free | 4,17024 crédits | 8,34048 crédits |
-| Creator | 5,56032 crédits | 22,24128 crédits |
-| Pro | 8,34048 crédits | 83,40480 crédits |
-
-En 360p, les quotas complets sont respectivement 2,78064, 7,41504 et 27,80640 crédits. Lyria Clip ajoute 0,16 crédit/musique ; un échange assistant de 2 000 tokens entrants + 1 000 sortants coûte 0,28 crédit ; la transcription coûte 0,0003 crédit/seconde. La voix sera mesurée sur des exemples réels.
-
-Shotstack annonce 10 $ pour 50 minutes à l’usage ou 39 $/mois pour 250 minutes [1](https://shotstack.io/pricing/). Le pilote utilisera le paiement à l’usage. Cloud facture base, stockage, réseau et calcul à l’usage ; aucun prix fixe par vidéo ne sera inventé. La suppression 90 jours après livraison limitera le stockage. Ordre de grandeur à mesurer : 100 projets × 100 Mo × 3 mois ≈ 30 Go, hors multiples versions importantes.
-
-Avant chaque appel : estimation/réservation du coût, plafonds journalier et mensuel global/utilisateur, blocage si le budget projeté est dépassé. L’admin distinguera estimations et coûts réels, avec tokens, durée, modèle, rendu, stockage et échecs. La marge en euros ne sera calculée qu’après réconciliation avec **More → Usage** : `prix – IA – montage – Cloud – licence musique – contrôle manuel`.
-
-## 8. Réalisation, tests et publication
-
-1. **Prototype privé** : SDK Gateway, clips 15 s 360p/720p, voix, transcription et rendu Shotstack sandbox ; aucune réussite annoncée avant mesure.
-2. Schéma/RLS/buckets, quotas transactionnels et nouvelle grille, textes légaux compris.
-3. Assistant, projets, imports, historique, puis génération/montage, versions et téléchargement.
-4. Activation manuelle et admin des utilisateurs, quotas, tâches, coûts et stockage.
-5. Pilote fermé, rapport de coûts et validation du propriétaire.
-
-**Tests** : prix/durées/filigrane, quotas et 30 jours, expiration sans prélèvement, paiement admin seul, idempotence et restitution ; deux clients sans accès croisé aux conversations, tâches ou fichiers ; webhooks falsifiés/rejoués refusés ; parcours mobile/desktop avec erreurs 402/403/429 ; mesures réelles par durée/résolution avec retouche ; PWA sans cache privé, nettoyage à 90 jours et RGPD/CGV adaptés.
-
-**Avant publication** : valider période/retouches ; disposer de crédits, plafonds, clé Shotstack et licence musicale ; accepter les coûts et tests ; examiner l’aperçu puis autoriser explicitement la publication. Aucune publication automatique n’est incluse.
+- Validation écrite de l’activation texte puis vidéo et du budget maximal.
+- Mesures réelles de coûts et rentabilité, limites anti-abus testées, consentement/mentions de confidentialité validés pour les fournisseurs retenus.
+- Parcours complet d’un prompt ou de médias jusqu’à un vrai MP4, échec sans débit et isolation multi-comptes démontrés.
+- Décision séparée sur le remplacement de la grille publique et sur la publication ; les pages publiques actuelles restent intactes dans la phase A.
