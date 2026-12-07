@@ -336,8 +336,8 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
                       e.target.value = "";
                     }}
                   />
-                  <Button disabled variant="outline" size="sm" title="Moteur et coûts à valider">
-                    Génération désactivée
+                  <Button disabled variant="outline" size="sm" title="Le modèle IA photoréaliste local/cloud n’est pas encore connecté">
+                    IA vidéo avancée indisponible
                   </Button>
                   {p.status === "termine" && p.render_file_path && (
                     <Button
