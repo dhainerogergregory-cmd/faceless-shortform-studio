@@ -151,11 +151,15 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
       }
     } catch {
       if (path) {
-        const { error: cleanupError } = await supabase.rpc("cancel_project_upload", {
-          _storage_path: path,
-        });
-        if (cleanupError) {
-          toast.warning("Import interrompu. Une réservation de fichier peut rester à nettoyer.");
+        try {
+          const { error: cleanupError } = await supabase.rpc("cancel_project_upload", {
+            _storage_path: path,
+          });
+          if (cleanupError) {
+            toast.warning("Import interrompu. Une réservation de fichier peut rester à nettoyer.");
+          }
+        } catch {
+          toast.warning("Nettoyage impossible après l’échec de l’import. Contactez le support si le fichier reste bloqué.");
         }
       }
       toast.error("Import échoué. Vérifiez le fichier et réessayez.");
