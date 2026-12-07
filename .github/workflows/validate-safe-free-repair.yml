@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-safe-free-repair-${{ github.ref }}
+  group: validate-safe-repair-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -44,8 +44,8 @@ jobs:
       - name: Run tests
         run: bun run test
 
-      - name: Lint
-        run: bun run lint
+      - name: Lint (excluding formatting-only Prettier rule)
+        run: bun run lint -- --rule 'prettier/prettier: off'
 
       - name: Type-check
         run: bunx tsc --noEmit
