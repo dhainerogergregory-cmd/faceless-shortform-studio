@@ -150,8 +150,15 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
         toast.warning("Fichier importé, mais la liste n’a pas pu être actualisée. Rechargez la page.");
       }
     } catch {
-      if (path) await supabase.rpc("cancel_project_upload", { _storage_path: path });
-      toast.error("Import échoué. Réessayez.");
+      if (path) {
+        const { error: cleanupError } = await supabase.rpc("cancel_project_upload", {
+          _storage_path: path,
+        });
+        if (cleanupError) {
+          toast.warning("Import interrompu. Une réservation de fichier peut rester à nettoyer.");
+        }
+      }
+      toast.error("Import échoué. Vérifiez le fichier et réessayez.");
     } finally {
       setUploading(false);
     }
