@@ -72,8 +72,11 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
     setOptimistic(value);
     setText("");
     try {
-      await save({ data: { conversationId, text: value } });
+      const saved = await save({ data: { conversationId, text: value } });
       setOptimistic("");
+      if (!saved.metadataUpdated) {
+        toast.warning("Message enregistré, mais le titre ou la date de conversation n’a pas été actualisé.");
+      }
       try {
         await refresh();
         await client.invalidateQueries({ queryKey: ["studio-conversations"] });
