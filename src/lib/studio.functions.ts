@@ -101,6 +101,7 @@ export const savePromptFn = createServerFn({ method: "POST" })
       .eq("user_id", context.userId);
     return {
       saved: true,
+      metadataUpdated: !conversationUpdateError,
       titleUpdated: shouldSetTitle && !conversationUpdateError,
       timestampUpdated: !conversationUpdateError,
       assistantEnabled: false as const,
