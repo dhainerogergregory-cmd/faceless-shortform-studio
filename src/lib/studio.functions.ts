@@ -73,7 +73,7 @@ export const savePromptFn = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: owner, error: ownerError } = await context.supabase
       .from("assistant_conversations")
-      .select("id")
+      .select("id,title")
       .eq("id", data.conversationId)
       .eq("user_id", context.userId)
       .single();
@@ -87,17 +87,39 @@ export const savePromptFn = createServerFn({ method: "POST" })
         content: data.text,
       });
     if (error) throw new Error("Le message n’a pas été enregistré.");
-    const { error: updateError } = await context.supabase
+    const updatedAt = new Date().toISOString();
+    const update: { updated_at: string; last_message_at: string; title?: string } = {
+      updated_at: updatedAt,
+      last_message_at: updatedAt,
+    };
+    const shouldSetTitle = owner.title === "Nouvelle conversation";
+    if (shouldSetTitle) update.title = data.text.slice(0, 80);
+    const { error: conversationUpdateError } = await context.supabase
       .from("assistant_conversations")
-      .update({ title: data.text.slice(0, 80), updated_at: new Date().toISOString() })
+      .update(update)
       .eq("id", owner.id)
       .eq("user_id", context.userId);
-    return { saved: true, titleUpdated: !updateError, assistantEnabled: false as const };
+    return {
+      saved: true,
+      metadataUpdated: !conversationUpdateError,
+      titleUpdated: shouldSetTitle && !conversationUpdateError,
+      timestampUpdated: !conversationUpdateError,
+      assistantEnabled: false as const,
+    };
   });
 export const createProjectFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => projectSchema.parse(input))
   .handler(async ({ data, context }) => {
+    const { data: conversation, error: conversationError } = await context.supabase
+      .from("assistant_conversations")
+      .select("id")
+      .eq("id", data.conversationId)
+      .eq("user_id", context.userId)
+      .single();
+    if (conversationError || !conversation)
+      throw new Error("Conversation inaccessible.");
+
     const { data: quotas, error: quotaError } = await context.supabase.rpc("get_my_video_quota");
     const quota = quotas?.[0];
     if (quotaError || !quota || data.duration > quota.max_duration_seconds)

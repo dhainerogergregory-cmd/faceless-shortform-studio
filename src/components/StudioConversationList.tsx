@@ -17,10 +17,18 @@ export function StudioConversationList() {
     setBusy(true);
     try {
       const c = await create();
-      await client.invalidateQueries({ queryKey: conversationsQuery.queryKey });
-      await navigate({ to: "/assistant/$conversationId", params: { conversationId: c.id } });
+      try {
+        await client.invalidateQueries({ queryKey: conversationsQuery.queryKey });
+      } catch {
+        toast.warning("Conversation créée, mais la liste n’a pas été actualisée.");
+      }
+      try {
+        await navigate({ to: "/assistant/$conversationId", params: { conversationId: c.id } });
+      } catch {
+        toast.warning("Conversation créée. Ouvrez-la depuis la liste ou rechargez la page.");
+      }
     } catch {
-      toast.error("Création impossible.");
+      toast.error("Création impossible. Réessayez.");
     } finally {
       setBusy(false);
     }

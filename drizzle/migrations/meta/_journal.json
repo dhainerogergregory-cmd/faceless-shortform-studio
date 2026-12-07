@@ -36,6 +36,13 @@
       "when": 1796630264447,
       "tag": "0004_secure_private_project_uploads",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796630264448,
+      "tag": "0005_create_private_studio_buckets",
+      "breakpoints": true
     }
   ]
 }

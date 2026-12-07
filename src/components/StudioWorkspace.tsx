@@ -34,6 +34,7 @@ import {
   getRenderFn,
 } from "@/lib/studio.functions";
 import { projectSchema, uploadSchema } from "@/lib/studio.schemas";
+import { LocalTextVideoGenerator } from "./LocalTextVideoGenerator";
 import { supabase } from "@/integrations/supabase/client";
 const stateLabels = {
   brouillon: "Brouillon",
@@ -72,9 +73,17 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
     setOptimistic(value);
     setText("");
     try {
-      await save({ data: { conversationId, text: value } });
-      await refresh();
-      await client.invalidateQueries({ queryKey: ["studio-conversations"] });
+      const saved = await save({ data: { conversationId, text: value } });
+      setOptimistic("");
+      if (!saved.metadataUpdated) {
+        toast.warning("Message enregistré, mais le titre ou la date de conversation n’a pas été actualisé.");
+      }
+      try {
+        await refresh();
+        await client.invalidateQueries({ queryKey: ["studio-conversations"] });
+      } catch {
+        toast.warning("Message enregistré, mais l’actualisation a échoué. Rechargez la conversation.");
+      }
     } catch {
       setText(value);
       toast.error("Message non enregistré, réessayez.");
@@ -103,8 +112,12 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
     setCreating(true);
     try {
       await create({ data: parsed.data });
-      await refresh();
       toast.success("Brouillon enregistré.");
+      try {
+        await refresh();
+      } catch {
+        toast.warning("Brouillon créé, mais la liste n’a pas pu être actualisée. Rechargez la page.");
+      }
     } catch {
       toast.error("Création impossible : vérifiez votre durée.");
     } finally {
@@ -132,10 +145,25 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
         .upload(path, file, { contentType: file.type, upsert: false });
       if (result.error) throw result.error;
       toast.success("Fichier importé dans votre espace privé.");
-      await refresh();
+      try {
+        await refresh();
+      } catch {
+        toast.warning("Fichier importé, mais la liste n’a pas pu être actualisée. Rechargez la page.");
+      }
     } catch {
-      if (path) await supabase.rpc("cancel_project_upload", { _storage_path: path });
-      toast.error("Import échoué. Réessayez.");
+      if (path) {
+        try {
+          const { error: cleanupError } = await supabase.rpc("cancel_project_upload", {
+            _storage_path: path,
+          });
+          if (cleanupError) {
+            toast.warning("Import interrompu. Une réservation de fichier peut rester à nettoyer.");
+          }
+        } catch {
+          toast.warning("Nettoyage impossible après l’échec de l’import. Contactez le support si le fichier reste bloqué.");
+        }
+      }
+      toast.error("Import échoué. Vérifiez le fichier et réessayez.");
     } finally {
       setUploading(false);
     }
@@ -308,8 +336,8 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
                       e.target.value = "";
                     }}
                   />
-                  <Button disabled variant="outline" size="sm" title="Moteur et coûts à valider">
-                    Génération désactivée
+                  <Button disabled variant="outline" size="sm" title="Le modèle IA photoréaliste local/cloud n’est pas encore connecté">
+                    IA vidéo avancée indisponible
                   </Button>
                   {p.status === "termine" && p.render_file_path && (
                     <Button
@@ -339,6 +367,11 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
                     </Button>
                   </div>
                 )}
+                <LocalTextVideoGenerator
+                  title={p.title}
+                  brief={p.brief}
+                  durationSeconds={p.duration_seconds}
+                />
               </article>
             ))}
           </div>
