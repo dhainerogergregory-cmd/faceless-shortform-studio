@@ -108,8 +108,12 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
     setCreating(true);
     try {
       await create({ data: parsed.data });
-      await refresh();
       toast.success("Brouillon enregistré.");
+      try {
+        await refresh();
+      } catch {
+        toast.warning("Brouillon créé, mais la liste n’a pas pu être actualisée. Rechargez la page.");
+      }
     } catch {
       toast.error("Création impossible : vérifiez votre durée.");
     } finally {
