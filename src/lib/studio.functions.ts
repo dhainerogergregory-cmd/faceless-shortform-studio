@@ -73,7 +73,7 @@ export const savePromptFn = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: owner, error: ownerError } = await context.supabase
       .from("assistant_conversations")
-      .select("id")
+      .select("id,title")
       .eq("id", data.conversationId)
       .eq("user_id", context.userId)
       .single();
@@ -88,21 +88,21 @@ export const savePromptFn = createServerFn({ method: "POST" })
       });
     if (error) throw new Error("Le message n’a pas été enregistré.");
     const updatedAt = new Date().toISOString();
-    const { error: timestampError } = await context.supabase
+    const update: { updated_at: string; last_message_at: string; title?: string } = {
+      updated_at: updatedAt,
+      last_message_at: updatedAt,
+    };
+    const shouldSetTitle = owner.title === "Nouvelle conversation";
+    if (shouldSetTitle) update.title = data.text.slice(0, 80);
+    const { error: conversationUpdateError } = await context.supabase
       .from("assistant_conversations")
-      .update({ updated_at: updatedAt, last_message_at: updatedAt })
+      .update(update)
       .eq("id", owner.id)
       .eq("user_id", context.userId);
-    const { error: titleError } = await context.supabase
-      .from("assistant_conversations")
-      .update({ title: data.text.slice(0, 80) })
-      .eq("id", owner.id)
-      .eq("user_id", context.userId)
-      .eq("title", "Nouvelle conversation");
     return {
       saved: true,
-      titleUpdated: !titleError,
-      timestampUpdated: !timestampError,
+      titleUpdated: shouldSetTitle && !conversationUpdateError,
+      timestampUpdated: !conversationUpdateError,
       assistantEnabled: false as const,
     };
   });
