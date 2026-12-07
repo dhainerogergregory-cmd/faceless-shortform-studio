@@ -34,6 +34,7 @@ import {
   getRenderFn,
 } from "@/lib/studio.functions";
 import { projectSchema, uploadSchema } from "@/lib/studio.schemas";
+import { LocalTextVideoGenerator } from "./LocalTextVideoGenerator";
 import { supabase } from "@/integrations/supabase/client";
 const stateLabels = {
   brouillon: "Brouillon",
@@ -366,6 +367,11 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
                     </Button>
                   </div>
                 )}
+                <LocalTextVideoGenerator
+                  title={p.title}
+                  brief={p.brief}
+                  durationSeconds={p.duration_seconds}
+                />
               </article>
             ))}
           </div>
