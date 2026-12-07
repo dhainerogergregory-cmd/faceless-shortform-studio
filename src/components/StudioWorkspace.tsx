@@ -73,8 +73,13 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
     setText("");
     try {
       await save({ data: { conversationId, text: value } });
-      await refresh();
-      await client.invalidateQueries({ queryKey: ["studio-conversations"] });
+      setOptimistic("");
+      try {
+        await refresh();
+        await client.invalidateQueries({ queryKey: ["studio-conversations"] });
+      } catch {
+        toast.warning("Message enregistré, mais l’actualisation a échoué. Rechargez la conversation.");
+      }
     } catch {
       setText(value);
       toast.error("Message non enregistré, réessayez.");
@@ -132,7 +137,11 @@ export function StudioWorkspace({ conversationId }: { conversationId: string }) 
         .upload(path, file, { contentType: file.type, upsert: false });
       if (result.error) throw result.error;
       toast.success("Fichier importé dans votre espace privé.");
-      await refresh();
+      try {
+        await refresh();
+      } catch {
+        toast.warning("Fichier importé, mais la liste n’a pas pu être actualisée. Rechargez la page.");
+      }
     } catch {
       if (path) await supabase.rpc("cancel_project_upload", { _storage_path: path });
       toast.error("Import échoué. Réessayez.");
