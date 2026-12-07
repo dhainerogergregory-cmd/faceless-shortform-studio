@@ -34,15 +34,25 @@ export function LocalTextVideoGenerator({ title, brief, durationSeconds }: Props
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const streamRef = useRef<MediaStream | null>(null);
+  const animationRef = useRef<number | null>(null);
+  const failedRef = useRef(false);
   const [recording, setRecording] = useState(false);
   const [progress, setProgress] = useState(0);
   const [videoUrl, setVideoUrl] = useState("");
   const [fileType, setFileType] = useState("");
 
-  useEffect(() => () => {
-    recorderRef.current?.state !== "inactive" && recorderRef.current?.stop();
-    if (videoUrl) URL.revokeObjectURL(videoUrl);
+  useEffect(() => {
+    if (!videoUrl) return;
+    return () => URL.revokeObjectURL(videoUrl);
   }, [videoUrl]);
+
+  useEffect(() => () => {
+    if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
+    const recorder = recorderRef.current;
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+  }, []);
 
   async function generate() {
     const canvas = canvasRef.current;
@@ -75,11 +85,14 @@ export function LocalTextVideoGenerator({ title, brief, durationSeconds }: Props
     chunksRef.current = [];
 
     const stream = canvas.captureStream(30);
+    streamRef.current = stream;
+    failedRef.current = false;
     let recorder: MediaRecorder;
     try {
       recorder = new MediaRecorder(stream, { mimeType });
     } catch {
       stream.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
       toast.error("Impossible de démarrer l’encodeur vidéo de ce navigateur.");
       return;
     }
@@ -88,12 +101,18 @@ export function LocalTextVideoGenerator({ title, brief, durationSeconds }: Props
       if (event.data.size > 0) chunksRef.current.push(event.data);
     };
     recorder.onerror = () => {
+      failedRef.current = true;
+      if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
       stream.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      if (recorder.state !== "inactive") recorder.stop();
       setRecording(false);
       toast.error("Le navigateur a interrompu le rendu vidéo.");
     };
     recorder.onstop = () => {
       stream.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      if (failedRef.current) return;
       const blob = new Blob(chunksRef.current, { type: mimeType });
       if (!blob.size) {
         toast.error("Le rendu est vide. Réessayez avec un navigateur compatible.");
@@ -166,7 +185,7 @@ export function LocalTextVideoGenerator({ title, brief, durationSeconds }: Props
       setProgress(Math.round(t * 100));
 
       if (t < 1 && recorder.state === "recording") {
-        requestAnimationFrame(draw);
+        animationRef.current = requestAnimationFrame(draw);
       } else if (recorder.state === "recording") {
         recorder.stop();
       }
@@ -174,7 +193,7 @@ export function LocalTextVideoGenerator({ title, brief, durationSeconds }: Props
 
     setRecording(true);
     recorder.start(250);
-    requestAnimationFrame(draw);
+    animationRef.current = requestAnimationFrame(draw);
   }
 
   return (
