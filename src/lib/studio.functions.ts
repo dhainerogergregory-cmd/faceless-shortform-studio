@@ -87,12 +87,24 @@ export const savePromptFn = createServerFn({ method: "POST" })
         content: data.text,
       });
     if (error) throw new Error("Le message n’a pas été enregistré.");
-    const { error: updateError } = await context.supabase
+    const updatedAt = new Date().toISOString();
+    const { error: timestampError } = await context.supabase
       .from("assistant_conversations")
-      .update({ title: data.text.slice(0, 80), updated_at: new Date().toISOString() })
+      .update({ updated_at: updatedAt, last_message_at: updatedAt })
       .eq("id", owner.id)
       .eq("user_id", context.userId);
-    return { saved: true, titleUpdated: !updateError, assistantEnabled: false as const };
+    const { error: titleError } = await context.supabase
+      .from("assistant_conversations")
+      .update({ title: data.text.slice(0, 80) })
+      .eq("id", owner.id)
+      .eq("user_id", context.userId)
+      .eq("title", "Nouvelle conversation");
+    return {
+      saved: true,
+      titleUpdated: !titleError,
+      timestampUpdated: !timestampError,
+      assistantEnabled: false as const,
+    };
   });
 export const createProjectFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
