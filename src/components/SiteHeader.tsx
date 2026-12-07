@@ -68,8 +68,8 @@ export function SiteHeader() {
                 </Link>
               </Button>
               <Button variant="neon" size="sm" asChild>
-                <Link to="/commander" search={{ plan: undefined }}>
-                  Commander
+                <Link to="/assistant">
+                  Assistant
                 </Link>
               </Button>
               <Button
@@ -127,14 +127,15 @@ export function SiteHeader() {
                     <Link to="/espace-client">Espace client</Link>
                   </Button>
                   <Button variant="neon" asChild onClick={() => setOpen(false)}>
-                    <Link to="/commander" search={{ plan: undefined }}>
-                      Nouvelle commande
+                    <Link to="/assistant">
+                      ViralAI Assistant
                     </Link>
                   </Button>
                   {isAdmin && (
-                    <Button variant="outline" asChild onClick={() => setOpen(false)}>
-                      <Link to="/admin">Tableau de bord Admin</Link>
-                    </Button>
+                    <>
+                      <Button variant="outline" asChild onClick={() => setOpen(false)}><Link to="/admin">Tableau de bord Admin</Link></Button>
+                      <Button variant="outline" asChild onClick={() => setOpen(false)}><Link to="/admin-ia">Suivi du studio IA</Link></Button>
+                    </>
                   )}
                   <Button
                     variant="ghost"

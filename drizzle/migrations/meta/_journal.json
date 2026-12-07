@@ -29,6 +29,13 @@
       "when": 1796590111445,
       "tag": "0003_prepare_private_autonomous_studio",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796630264447,
+      "tag": "0004_secure_private_project_uploads",
+      "breakpoints": true
     }
   ]
 }

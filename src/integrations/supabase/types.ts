@@ -615,6 +615,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cancel_project_upload: {
+        Args: { _storage_path: string }
+        Returns: undefined
+      }
       complete_generation_job: {
         Args: { _actual_cost: number; _job_id: string }
         Returns: undefined
@@ -644,6 +648,15 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      prepare_project_upload: {
+        Args: {
+          _file_name: string
+          _mime_type: string
+          _project_id: string
+          _size_bytes: number
+        }
+        Returns: string
       }
       reserve_video_generation: {
         Args: { _idempotency_key: string; _project_id: string }

@@ -20,9 +20,12 @@ import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as OffresRouteImport } from './routes/offres'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminIaRouteImport } from './routes/_authenticated/admin-ia'
 import { Route as AuthenticatedCommanderRouteImport } from './routes/_authenticated/commander'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as AuthenticatedAssistantIndexRouteImport } from './routes/_authenticated/assistant/index'
+import { Route as AuthenticatedAssistantConversationIdRouteImport } from './routes/_authenticated/assistant/$conversationId'
 import { Route as AuthenticatedCommandesOrderIdRouteImport } from './routes/_authenticated/commandes.$orderId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -79,6 +82,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminIaRoute = AuthenticatedAdminIaRouteImport.update({
+  id: '/admin-ia',
+  path: '/admin-ia',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCommanderRoute = AuthenticatedCommanderRouteImport.update({
   id: '/commander',
   path: '/commander',
@@ -95,6 +103,18 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/callback',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthenticatedAssistantIndexRoute =
+  AuthenticatedAssistantIndexRouteImport.update({
+    id: '/assistant/',
+    path: '/assistant/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAssistantConversationIdRoute =
+  AuthenticatedAssistantConversationIdRouteImport.update({
+    id: '/assistant/$conversationId',
+    path: '/assistant/$conversationId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCommandesOrderIdRoute =
   AuthenticatedCommandesOrderIdRouteImport.update({
     id: '/commandes/$orderId',
@@ -113,10 +133,13 @@ export interface FileRoutesByFullPath {
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-ia': typeof AuthenticatedAdminIaRoute
   '/commander': typeof AuthenticatedCommanderRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/assistant/$conversationId': typeof AuthenticatedAssistantConversationIdRoute
   '/commandes/$orderId': typeof AuthenticatedCommandesOrderIdRoute
+  '/assistant/': typeof AuthenticatedAssistantIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -129,10 +152,13 @@ export interface FileRoutesByTo {
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-ia': typeof AuthenticatedAdminIaRoute
   '/commander': typeof AuthenticatedCommanderRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/assistant/$conversationId': typeof AuthenticatedAssistantConversationIdRoute
   '/commandes/$orderId': typeof AuthenticatedCommandesOrderIdRoute
+  '/assistant': typeof AuthenticatedAssistantIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -147,10 +173,13 @@ export interface FileRoutesById {
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin-ia': typeof AuthenticatedAdminIaRoute
   '/_authenticated/commander': typeof AuthenticatedCommanderRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/_authenticated/assistant/$conversationId': typeof AuthenticatedAssistantConversationIdRoute
   '/_authenticated/commandes/$orderId': typeof AuthenticatedCommandesOrderIdRoute
+  '/_authenticated/assistant/': typeof AuthenticatedAssistantIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -165,10 +194,13 @@ export interface FileRouteTypes {
     | '/offres'
     | '/reset-password'
     | '/admin'
+    | '/admin-ia'
     | '/commander'
     | '/espace-client'
     | '/auth/callback'
+    | '/assistant/$conversationId'
     | '/commandes/$orderId'
+    | '/assistant/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -181,10 +213,13 @@ export interface FileRouteTypes {
     | '/offres'
     | '/reset-password'
     | '/admin'
+    | '/admin-ia'
     | '/commander'
     | '/espace-client'
     | '/auth/callback'
+    | '/assistant/$conversationId'
     | '/commandes/$orderId'
+    | '/assistant'
   id:
     | '__root__'
     | '/'
@@ -198,10 +233,13 @@ export interface FileRouteTypes {
     | '/offres'
     | '/reset-password'
     | '/_authenticated/admin'
+    | '/_authenticated/admin-ia'
     | '/_authenticated/commander'
     | '/_authenticated/espace-client'
     | '/auth/callback'
+    | '/_authenticated/assistant/$conversationId'
     | '/_authenticated/commandes/$orderId'
+    | '/_authenticated/assistant/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -296,6 +334,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin-ia': {
+      id: '/_authenticated/admin-ia'
+      path: '/admin-ia'
+      fullPath: '/admin-ia'
+      preLoaderRoute: typeof AuthenticatedAdminIaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/commander': {
       id: '/_authenticated/commander'
       path: '/commander'
@@ -317,6 +362,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_authenticated/assistant/': {
+      id: '/_authenticated/assistant/'
+      path: '/assistant'
+      fullPath: '/assistant/'
+      preLoaderRoute: typeof AuthenticatedAssistantIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/assistant/$conversationId': {
+      id: '/_authenticated/assistant/$conversationId'
+      path: '/assistant/$conversationId'
+      fullPath: '/assistant/$conversationId'
+      preLoaderRoute: typeof AuthenticatedAssistantConversationIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/commandes/$orderId': {
       id: '/_authenticated/commandes/$orderId'
       path: '/commandes/$orderId'
@@ -329,16 +388,23 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminIaRoute: typeof AuthenticatedAdminIaRoute
   AuthenticatedCommanderRoute: typeof AuthenticatedCommanderRoute
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
+  AuthenticatedAssistantConversationIdRoute: typeof AuthenticatedAssistantConversationIdRoute
   AuthenticatedCommandesOrderIdRoute: typeof AuthenticatedCommandesOrderIdRoute
+  AuthenticatedAssistantIndexRoute: typeof AuthenticatedAssistantIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminIaRoute: AuthenticatedAdminIaRoute,
   AuthenticatedCommanderRoute: AuthenticatedCommanderRoute,
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
+  AuthenticatedAssistantConversationIdRoute:
+    AuthenticatedAssistantConversationIdRoute,
   AuthenticatedCommandesOrderIdRoute: AuthenticatedCommandesOrderIdRoute,
+  AuthenticatedAssistantIndexRoute: AuthenticatedAssistantIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

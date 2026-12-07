@@ -6,7 +6,8 @@ import { PwaInstallDialog } from "@/components/PwaInstallDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL, OFFERS } from "@/lib/catalog";
+import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL } from "@/lib/catalog";
+import { VIDEO_PLANS } from "@/lib/plans";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,13 +15,13 @@ export const Route = createFileRoute("/")({
       { title: `${BRAND_NAME} — Vidéos verticales sans visage sur mesure` },
       {
         name: "description",
-        content: `${BRAND_SIGNATURE} Création manuelle de vidéos verticales pour TikTok, Instagram Reels et YouTube Shorts dès 9 € par virement bancaire.`,
+        content: `${BRAND_SIGNATURE} Espace privé de préparation de vidéos avec conversations et médias importés. Génération désactivée pendant la validation.`,
       },
       { property: "og:title", content: `${BRAND_NAME} — ${BRAND_SIGNATURE}` },
       {
         property: "og:description",
         content:
-          "Vidéos verticales créées manuellement d'après vos consignes, sans montrer votre visage. Offres Starter 9 €, Creator 19 €, Pro 29 €.",
+          "ViralAI Studio : conversations privées et projets vidéo. Formules provisoires Free, Creator et Pro ; génération désactivée.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,17 +51,16 @@ function Index() {
             Studio de création verticale sans visage
           </p>
           <h1 className="max-w-4xl text-5xl font-bold leading-[1.03] text-foreground sm:text-6xl lg:text-7xl">
-            Tes idées. Nos créations. <span className="text-neon-gradient">Ton impact.</span>
+            ViralAI <span className="text-neon-gradient">Studio</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Nous créons manuellement vos vidéos verticales pour TikTok, Instagram Reels et YouTube
-            Shorts à partir de vos consignes, sans que vous ayez à montrer votre visage.
+            {BRAND_SIGNATURE} Préparez vos idées de vidéos, vos conversations et vos médias dans votre espace privé. La génération automatique reste désactivée tant que le moteur et le budget ne sont pas validés.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button variant="neon" size="lg" asChild>
-              <Link to="/commander" search={{ plan: undefined }}>
-                Commander mes vidéos
+              <Link to="/assistant">
+                Ouvrir mon studio
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </Button>
@@ -76,10 +76,9 @@ function Index() {
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-2.5">
             <Sparkles className="size-6 text-neon-violet" aria-hidden="true" />
-            <h2 className="text-xl font-semibold text-foreground">Création humaine sur brief</h2>
+            <h2 className="text-xl font-semibold text-foreground">Vos conversations créatives</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Les vidéos ne sont pas générées automatiquement par l'application : chaque commande
-              est réalisée manuellement à partir de votre idée, de votre style et de vos fichiers.
+              Retrouvez vos idées et vos projets dans des conversations distinctes liées à votre compte. Aucune réponse IA ni vidéo fictive.
             </p>
           </div>
           <div className="space-y-2.5">
@@ -111,7 +110,7 @@ function Index() {
                 Trois formules transparentes
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Sans abonnement bancaire automatique. Règlement par virement après commande.
+                Quotas provisoires. Génération désactivée ; activation des formules payantes à finaliser, uniquement par virement manuel.
               </p>
             </div>
             <Button variant="glass" asChild>
@@ -120,7 +119,7 @@ function Index() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {OFFERS.map((offer) => (
+            {VIDEO_PLANS.map((offer) => (
               <Card
                 key={offer.id}
                 className={
@@ -159,8 +158,8 @@ function Index() {
                 </CardContent>
                 <CardFooter>
                   <Button variant={offer.featured ? "neon" : "glass"} className="w-full" asChild>
-                    <Link to="/commander" search={{ plan: offer.id }}>
-                      Choisir {offer.name}
+                    <Link to="/assistant">
+                      Ouvrir le studio
                     </Link>
                   </Button>
                 </CardFooter>
