@@ -98,6 +98,15 @@ export const createProjectFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => projectSchema.parse(input))
   .handler(async ({ data, context }) => {
+    const { data: conversation, error: conversationError } = await context.supabase
+      .from("assistant_conversations")
+      .select("id")
+      .eq("id", data.conversationId)
+      .eq("user_id", context.userId)
+      .single();
+    if (conversationError || !conversation)
+      throw new Error("Conversation inaccessible.");
+
     const { data: quotas, error: quotaError } = await context.supabase.rpc("get_my_video_quota");
     const quota = quotas?.[0];
     if (quotaError || !quota || data.duration > quota.max_duration_seconds)
